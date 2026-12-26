@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-gold-50: #fcf9f0;
+  --color-gold-100: #f7eed6;
+  --color-gold-200: #ebd8a5;
+  --color-gold-300: #d9b96a;
+  --color-gold-400: #c79e43;
+  --color-gold-500: #a67f24;
+  --color-gold-600: #876419;
+  --color-gold-700: #6b4e13;
+
+  --color-cream: #faf7f0;
+  --color-pearl: #f3eee2;
+  --color-line: #e4d8bd;
+  --color-ink: #1a1712;
+  --color-ink-soft: #4d463a;
+  --color-ink-muted: #6e6555;
+  --color-obsidian: #15130f;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+    background-color: #ffffff;
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid var(--color-gold-500);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.gold-rule {
+  background: linear-gradient(90deg, rgba(166, 127, 36, 0), rgba(199, 158, 67, 0.75), rgba(166, 127, 36, 0));
+}
+
+.gold-cta {
+  background: linear-gradient(135deg, #c79e43 0%, #9b741e 55%, #b88e2f 100%);
+  color: #ffffff;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-cta:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px -10px rgba(155, 116, 30, 0.55);
+}
+
+.gold-cta:active {
+  transform: translateY(0);
+}
+
+@keyframes subtleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal {
+  animation: subtleReveal 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reveal {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
