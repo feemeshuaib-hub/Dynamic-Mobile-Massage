@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Clock, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { BUSINESS_CONFIG, buildWhatsAppUrl } from '../config/business';
 
 export function ContactSection() {
@@ -13,7 +13,7 @@ export function ContactSection() {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!name.trim() || !contactInfo.trim() || !body.trim()) {
-      setError('Please complete your name, phone or email, and message.');
+      setError('Please complete your name, phone number, and message.');
       return;
     }
     setError(null);
@@ -78,17 +78,12 @@ export function ContactSection() {
                 <div>
                   <dt className="text-[0.82rem] font-semibold text-[#1A1712]">Phone Contact</dt>
                   <dd className="mt-0.5 text-[0.92rem] text-[#4D463A]">
-                    {BUSINESS_CONFIG.contact.phoneDisplay}
-                  </dd>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 py-4">
-                <Mail className="h-5 w-5 text-[#A67F24] mt-0.5 shrink-0" aria-hidden="true" />
-                <div>
-                  <dt className="text-[0.82rem] font-semibold text-[#1A1712]">Email Address</dt>
-                  <dd className="mt-0.5 text-[0.92rem] text-[#4D463A]">
-                    {BUSINESS_CONFIG.contact.emailDisplay}
+                    <a
+                      href={BUSINESS_CONFIG.contact.phoneHref}
+                      className="underline underline-offset-4 decoration-[#C79E43] hover:text-[#876419] transition-colors tabular-nums"
+                    >
+                      {BUSINESS_CONFIG.contact.phoneDisplay}
+                    </a>
                   </dd>
                 </div>
               </div>
@@ -148,14 +143,14 @@ export function ContactSection() {
                     htmlFor="contact-info"
                     className="block text-[0.82rem] font-semibold text-[#1A1712] mb-2"
                   >
-                    Phone or Email <span className="text-[#A67F24]">*</span>
+                    Phone Number <span className="text-[#A67F24]">*</span>
                   </label>
                   <input
                     id="contact-info"
-                    type="text"
+                    type="tel"
                     value={contactInfo}
                     onChange={(e) => setContactInfo(e.target.value)}
-                    placeholder="How we can reach you"
+                    placeholder="Your phone or WhatsApp number"
                     className="w-full rounded-sm border border-[#DFCBA0] bg-[#FCFBF8] px-4 py-3 text-[0.9375rem] text-[#1A1712] placeholder:text-[#8E8474] focus:border-[#A67F24] focus:bg-white transition-colors"
                   />
                 </div>
