@@ -1,4 +1,4 @@
-import { BUSINESS_CONFIG, SERVICES, buildWhatsAppUrl } from '../config/business';
+import { BUSINESS_CONFIG, SERVICES } from '../config/business';
 import { ResilientImage } from './ResilientImage';
 
 interface FooterProps {
@@ -19,9 +19,6 @@ const QUICK_LINKS = [
 
 export function Footer({ onSelectService, onSelectLocation }: FooterProps) {
   const year = new Date().getFullYear();
-  const quickWhatsApp = buildWhatsAppUrl(
-    'Hello Dynamic Mobile Massage, I would like to inquire about booking an appointment.'
-  );
 
   return (
     <footer className="bg-[#15130F] text-[#F5F0E5] border-t border-[#3A3122]">
@@ -32,7 +29,11 @@ export function Footer({ onSelectService, onSelectLocation }: FooterProps) {
             <a href="#home" className="inline-flex items-center gap-3 group">
               <div className="h-12 w-[72px] shrink-0 overflow-hidden rounded-sm border border-[#B88E2F]/50 bg-[#1F1B14]">
                 <ResilientImage
-                  src={BUSINESS_CONFIG.heroImage}
+                  src={BUSINESS_CONFIG.heroThumb}
+                  width={480}
+                  height={320}
+                  loading="lazy"
+                  decoding="async"
                   alt="Dynamic Mobile Massage logo visual"
                   className="h-full w-full object-cover object-left"
                   containerClassName="h-full w-full"
@@ -119,49 +120,27 @@ export function Footer({ onSelectService, onSelectLocation }: FooterProps) {
               </ul>
             </div>
 
-            <div className="border-t border-[#2E271C] pt-5 space-y-2 text-[0.85rem] text-[#C9C0B0]">
+            <div className="border-t border-[#2E271C] pt-5 space-y-2.5 text-[0.875rem] text-[#C9C0B0]">
               <p>
                 <span className="text-[#EBD8A5]">WhatsApp:</span>{' '}
                 <a
-                  href={quickWhatsApp}
+                  href={`https://wa.me/${BUSINESS_CONFIG.contact.whatsappNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#D9B96A] underline underline-offset-4 decoration-[#D9B96A]/40 transition-colors"
+                  className="hover:text-[#D9B96A] underline underline-offset-4 decoration-[#D9B96A]/40 transition-colors tabular-nums"
                 >
                   {BUSINESS_CONFIG.contact.whatsappDisplay}
                 </a>
               </p>
               <p>
                 <span className="text-[#EBD8A5]">Phone:</span>{' '}
-                {BUSINESS_CONFIG.contact.phoneDisplay}
+                <a
+                  href={BUSINESS_CONFIG.contact.phoneHref}
+                  className="hover:text-[#D9B96A] underline underline-offset-4 decoration-[#D9B96A]/40 transition-colors tabular-nums"
+                >
+                  {BUSINESS_CONFIG.contact.phoneDisplay}
+                </a>
               </p>
-              <p>
-                <span className="text-[#EBD8A5]">Email:</span>{' '}
-                {BUSINESS_CONFIG.contact.emailDisplay}
-              </p>
-            </div>
-
-            <div className="space-y-1.5 text-[0.8rem] text-[#B3A896]">
-              <p className="font-medium text-[#EBD8A5]">Social Media</p>
-              <div className="flex flex-wrap gap-x-4 gap-y-1">
-                {BUSINESS_CONFIG.contact.socialLinks.map((social) =>
-                  social.url ? (
-                    <a
-                      key={social.label}
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:text-[#D9B96A] transition-colors"
-                    >
-                      {social.label}
-                    </a>
-                  ) : (
-                    <span key={social.label} title={social.handle}>
-                      {social.label}
-                    </span>
-                  )
-                )}
-              </div>
             </div>
           </div>
         </div>

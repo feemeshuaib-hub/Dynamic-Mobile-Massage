@@ -2,19 +2,31 @@ import { useState } from 'react';
 
 interface ResilientImageProps {
   src: string;
+  srcSet?: string;
+  sizes?: string;
   alt: string;
+  width?: number;
+  height?: number;
   className?: string;
   containerClassName?: string;
   loading?: 'lazy' | 'eager';
+  decoding?: 'async' | 'sync' | 'auto';
+  fetchPriority?: 'high' | 'low' | 'auto';
   fallbackTitle?: string;
 }
 
 export function ResilientImage({
   src,
+  srcSet,
+  sizes,
   alt,
+  width,
+  height,
   className = 'w-full h-full object-cover',
   containerClassName = '',
   loading = 'lazy',
+  decoding = 'async',
+  fetchPriority = 'auto',
   fallbackTitle,
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
@@ -49,8 +61,14 @@ export function ResilientImage({
     <div className={`overflow-hidden bg-[#F5F0E5] ${containerClassName}`}>
       <img
         src={src}
+        srcSet={srcSet}
+        sizes={sizes}
         alt={alt}
+        width={width}
+        height={height}
         loading={loading}
+        decoding={decoding}
+        fetchPriority={fetchPriority}
         referrerPolicy="no-referrer"
         onError={() => setHasError(true)}
         className={className}

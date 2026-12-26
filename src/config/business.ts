@@ -8,6 +8,9 @@ export interface ServiceItem {
   shortDescription: string;
   detailNote: string;
   image: string;
+  srcSet?: string;
+  width: number;
+  height: number;
   alt: string;
   objectPosition?: string;
   featured?: boolean;
@@ -19,6 +22,9 @@ export interface GalleryItem {
   category: Exclude<ServiceCategory, 'All'>;
   caption: string;
   image: string;
+  srcSet?: string;
+  width: number;
+  height: number;
   alt: string;
   fit?: 'contain' | 'cover';
   objectPosition?: string;
@@ -46,7 +52,13 @@ export interface FaqItem {
 export const BUSINESS_CONFIG = {
   name: 'Dynamic Mobile Massage',
   tagline: 'Your Space, Our Touch, Total Relaxation.',
-  heroImage: '/assets/aistudio/Luxury_Spa_Massage_Experience_d2da5541.png',
+  heroImage: '/assets/optimized/hero-main-1080.webp',
+  heroImageSrcSet:
+    '/assets/optimized/hero-main-480.webp 480w, /assets/optimized/hero-main-768.webp 768w, /assets/optimized/hero-main-1080.webp 1080w, /assets/optimized/hero-main-1440.webp 1440w',
+  heroImageSizes: '(max-width: 1023px) 92vw, 56vw',
+  heroImageWidth: 1440,
+  heroImageHeight: 960,
+  heroThumb: '/assets/optimized/hero-main-480.webp',
   heroImageAlt:
     'Dynamic Mobile Massage official visual showing the gold lotus logo, tagline, and a professional therapist providing a relaxing massage to a client.',
   operatingHours: {
@@ -73,18 +85,12 @@ export const BUSINESS_CONFIG = {
     },
   ],
   contact: {
-    // Replace with your live WhatsApp digits (international format, no "+" or spaces, e.g. "2348012345678")
-    whatsappNumber: '',
-    whatsappDisplay: '[Insert WhatsApp Number]',
-    phoneDisplay: '[Insert Phone Number]',
-    phoneHref: '',
+    whatsappNumber: '2347078958863',
+    whatsappDisplay: '+234 707 895 8863',
+    phoneDisplay: '+234 707 895 8863',
+    phoneHref: 'tel:+2347078958863',
     emailDisplay: '[Insert Business Email]',
     emailHref: '',
-    socialLinks: [
-      { label: 'Instagram', handle: '[Insert Instagram Handle]', url: '' },
-      { label: 'Facebook', handle: '[Insert Facebook Page]', url: '' },
-      { label: 'TikTok', handle: '[Insert TikTok Handle]', url: '' },
-    ],
   },
 } as const;
 
@@ -97,7 +103,11 @@ export const SERVICES: ServiceItem[] = [
     shortDescription:
       'Professional massage experiences designed to help clients relax, unwind, and feel refreshed in the privacy of their own space.',
     detailNote: 'Home & hotel sessions tailored to your comfort.',
-    image: '/assets/aistudio/More_than_just_a_salon__it_s_an_experience____7f469318.jpg',
+    image: '/assets/optimized/service-massage-736.webp',
+    srcSet:
+      '/assets/optimized/service-massage-480.webp 480w, /assets/optimized/service-massage-736.webp 736w',
+    width: 736,
+    height: 1307,
     alt: 'Specialist applying a soothing treatment cream with a soft brush next to brass bowls on crisp white linen',
     featured: true,
   },
@@ -109,7 +119,11 @@ export const SERVICES: ServiceItem[] = [
     shortDescription:
       'Foot care treatments designed to leave feet feeling clean, refreshed, and well cared for.',
     detailNote: 'Warm soak, careful grooming, and soothing care.',
-    image: '/assets/aistudio/download__1__64aa8e19.jpg',
+    image: '/assets/optimized/service-pedicure-736.webp',
+    srcSet:
+      '/assets/optimized/service-pedicure-480.webp 480w, /assets/optimized/service-pedicure-736.webp 736w',
+    width: 736,
+    height: 834,
     alt: 'Client feet soaking in a warm copper bowl with rose petals during a professional pedicure',
     objectPosition: 'object-[center_58%]',
   },
@@ -121,7 +135,11 @@ export const SERVICES: ServiceItem[] = [
     shortDescription:
       'Professional hand and nail care for a neat, polished appearance without leaving your residence or hotel.',
     detailNote: 'Precision shaping, cuticle care, and nourished finish.',
-    image: '/src/assets/images/service_manicure_1798221099333.jpg',
+    image: '/assets/optimized/service-manicure-800.webp',
+    srcSet:
+      '/assets/optimized/service-manicure-480.webp 480w, /assets/optimized/service-manicure-800.webp 800w',
+    width: 800,
+    height: 597,
     alt: 'Luxury manicure hand and nail care session on crisp white linen with gold instruments',
   },
   {
@@ -132,7 +150,11 @@ export const SERVICES: ServiceItem[] = [
     shortDescription:
       'Facial care treatments designed to refresh and care for the skin using gentle, hygienic techniques.',
     detailNote: 'Calm skincare care suited for your natural glow.',
-    image: '/assets/aistudio/Must_See__liquorice_root_for_pigmentation_video_tutorial_For_You___q1f4__76fed30b.jpg',
+    image: '/assets/optimized/service-facials-736.webp',
+    srcSet:
+      '/assets/optimized/service-facials-480.webp 480w, /assets/optimized/service-facials-736.webp 736w',
+    width: 736,
+    height: 1214,
     alt: 'Client relaxing with closed eyes during a gentle cleansing facial skincare treatment',
     objectPosition: 'object-[center_46%]',
   },
@@ -144,7 +166,11 @@ export const SERVICES: ServiceItem[] = [
     shortDescription:
       'Discreet personal grooming and waxing services prepared cleanly for comfort and smoothness.',
     detailNote: 'Hygienic single-use applicators and gentle preparation.',
-    image: '/assets/aistudio/Rucci_Professional_4-in-1_At-Home_Waxing_Kit_with_Electric_Warmer_and_12_oz__Natural_Cold_Hot_Wax_624439f0.jpg',
+    image: '/assets/optimized/service-waxing-736.webp',
+    srcSet:
+      '/assets/optimized/service-waxing-480.webp 480w, /assets/optimized/service-waxing-736.webp 736w',
+    width: 736,
+    height: 736,
     alt: 'Specialist applying warm golden wax with a wooden spatula and strip next to a professional wax warmer',
     objectPosition: 'object-[center_45%]',
   },
@@ -156,7 +182,11 @@ export const SERVICES: ServiceItem[] = [
     shortDescription:
       'Body exfoliation treatments designed to help remove dead skin cells and leave skin feeling smoother.',
     detailNote: 'Botanical sugar exfoliation and warm towel finish.',
-    image: '/assets/aistudio/Struggling_to_Keep_Your_Skin_Hydrated_All_Day__962e1b4c.jpg',
+    image: '/assets/optimized/service-body-scrub-736.webp',
+    srcSet:
+      '/assets/optimized/service-body-scrub-480.webp 480w, /assets/optimized/service-body-scrub-736.webp 736w',
+    width: 736,
+    height: 1308,
     alt: 'Smooth, luminous skin in a white robe resting beside a golden body care bottle on white marble',
     objectPosition: 'object-[center_52%]',
   },
@@ -168,7 +198,11 @@ export const SERVICES: ServiceItem[] = [
     shortDescription:
       'A body care treatment designed to leave skin feeling refreshed, silky, and smooth.',
     detailNote: 'Refined finishing care for radiant, soft skin.',
-    image: '/src/assets/images/service_body_polish_1798221099425.jpg',
+    image: '/assets/optimized/service-body-polish-800.webp',
+    srcSet:
+      '/assets/optimized/service-body-polish-480.webp 480w, /assets/optimized/service-body-polish-800.webp 800w',
+    width: 800,
+    height: 597,
     alt: 'Radiant smooth skin illuminated in warm sunlight after a nourishing golden body polish session',
   },
 ];
@@ -179,7 +213,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Private Massage Session',
     category: 'Massage',
     caption: 'Attentive mobile massage care delivered directly to your preferred room.',
-    image: BUSINESS_CONFIG.heroImage,
+    image: '/assets/optimized/hero-main-768.webp',
+    srcSet:
+      '/assets/optimized/hero-main-480.webp 480w, /assets/optimized/hero-main-768.webp 768w, /assets/optimized/hero-main-1080.webp 1080w',
+    width: 768,
+    height: 512,
     alt: 'Dynamic Mobile Massage session with therapist caring for a resting male client',
   },
   {
@@ -187,7 +225,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Restorative Foot Care',
     category: 'Hands & Feet',
     caption: 'Warm basin preparation, fresh linen, and dedicated mobile pedicure care.',
-    image: '/assets/aistudio/download__1__64aa8e19.jpg',
+    image: '/assets/optimized/service-pedicure-736.webp',
+    srcSet:
+      '/assets/optimized/service-pedicure-480.webp 480w, /assets/optimized/service-pedicure-736.webp 736w',
+    width: 736,
+    height: 834,
     alt: 'Client feet soaking in a warm copper bowl with rose petals during a pedicure session',
     objectPosition: 'object-[center_58%]',
   },
@@ -196,7 +238,9 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Polished Hand & Nail Care',
     category: 'Hands & Feet',
     caption: 'Careful hand and nail polishing with clean manicure tools on soft white linen.',
-    image: '/assets/aistudio/117_Nail_Art_Ideas_To_Turn_Your_Nails_Into_Tiny_Little_Artworks__1__ef282ff4.jpg',
+    image: '/assets/optimized/gallery-manicure-417.webp',
+    width: 417,
+    height: 626,
     alt: 'Overhead view of a specialist applying soft nude nail polish with clean manicure tools on white linen',
     objectPosition: 'object-[center_48%]',
   },
@@ -205,7 +249,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Refreshing Facial Care',
     category: 'Skin & Body',
     caption: 'Gentle skin-focused facial sessions designed around comfort and calm.',
-    image: '/assets/aistudio/Must_See__liquorice_root_for_pigmentation_video_tutorial_For_You___q1f4__76fed30b.jpg',
+    image: '/assets/optimized/service-facials-736.webp',
+    srcSet:
+      '/assets/optimized/service-facials-480.webp 480w, /assets/optimized/service-facials-736.webp 736w',
+    width: 736,
+    height: 1214,
     alt: 'Client relaxing with closed eyes during a gentle cleansing facial skincare session',
     objectPosition: 'object-[center_46%]',
   },
@@ -214,7 +262,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Hygienic Grooming Setup',
     category: 'Skin & Body',
     caption: 'Thoughtful preparation with clean spatulas, warm wax, and fresh towels.',
-    image: '/assets/aistudio/Rucci_Professional_4-in-1_At-Home_Waxing_Kit_with_Electric_Warmer_and_12_oz__Natural_Cold_Hot_Wax_624439f0.jpg',
+    image: '/assets/optimized/service-waxing-736.webp',
+    srcSet:
+      '/assets/optimized/service-waxing-480.webp 480w, /assets/optimized/service-waxing-736.webp 736w',
+    width: 736,
+    height: 736,
     alt: 'Specialist applying warm golden wax with a wooden spatula and strip next to a wax warmer',
     objectPosition: 'object-[center_45%]',
   },
@@ -223,7 +275,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Golden Body Scrub',
     category: 'Skin & Body',
     caption: 'Exfoliating body care crafted to refresh texture and leave skin softer.',
-    image: '/assets/aistudio/download__2__9e383caf.jpg',
+    image: '/assets/optimized/gallery-body-scrub-722.webp',
+    srcSet:
+      '/assets/optimized/gallery-body-scrub-480.webp 480w, /assets/optimized/gallery-body-scrub-722.webp 722w',
+    width: 722,
+    height: 632,
     alt: 'Relaxing client receiving a smooth exfoliating skincare application with warm lighting',
     objectPosition: 'object-center',
   },
@@ -232,7 +288,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Silky Body Polish',
     category: 'Skin & Body',
     caption: 'Nourishing oil finish for smooth, luminous skin after full body care.',
-    image: '/src/assets/images/service_body_polish_1798221099425.jpg',
+    image: '/assets/optimized/service-body-polish-800.webp',
+    srcSet:
+      '/assets/optimized/service-body-polish-480.webp 480w, /assets/optimized/service-body-polish-800.webp 800w',
+    width: 800,
+    height: 597,
     alt: 'Smooth shoulder and back glowing softly with nourishing oil in warm daylight',
   },
   {
@@ -241,7 +301,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: 'Hands & Feet',
     caption:
       'A gentle, refreshing hand-care experience designed to leave your hands feeling soft, smooth and cared for.',
-    image: '/assets/aistudio/Tranquil_Spa_Experiences_on_Quiet_Mornings_at_Sky_Villa_5e06dce4.jpg',
+    image: '/assets/optimized/gallery-hand-care-736.webp',
+    srcSet:
+      '/assets/optimized/gallery-hand-care-480.webp 480w, /assets/optimized/gallery-hand-care-736.webp 736w',
+    width: 736,
+    height: 920,
     alt: 'Gentle sunlit hand massage treatment performed over a soft white robe',
     objectPosition: 'object-[center_56%]',
   },

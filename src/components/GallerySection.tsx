@@ -94,6 +94,16 @@ export function GallerySection() {
               >
                 <ResilientImage
                   src={item.image}
+                  srcSet={item.srcSet}
+                  sizes={
+                    items.length === 4 || items.length === 8
+                      ? '(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw'
+                      : '(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw'
+                  }
+                  width={item.width}
+                  height={item.height}
+                  loading="lazy"
+                  decoding="async"
                   alt={item.alt}
                   fallbackTitle={item.title}
                   containerClassName={`w-full aspect-[4/3] ${
@@ -145,6 +155,12 @@ export function GallerySection() {
             <div className="relative bg-[#FCF9F0]">
               <ResilientImage
                 src={activeItem.image}
+                srcSet={activeItem.srcSet}
+                sizes="(max-width: 900px) 92vw, 860px"
+                width={activeItem.width}
+                height={activeItem.height}
+                loading="eager"
+                decoding="async"
                 alt={activeItem.alt}
                 fallbackTitle={activeItem.title}
                 containerClassName="w-full aspect-[4/3] sm:aspect-[16/10] max-h-[70vh]"

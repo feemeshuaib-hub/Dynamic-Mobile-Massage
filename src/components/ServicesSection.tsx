@@ -82,6 +82,16 @@ export function ServicesSection({ onBookService }: ServicesSectionProps) {
                 >
                   <ResilientImage
                     src={service.image}
+                    srcSet={service.srcSet}
+                    sizes={
+                      isFeatured
+                        ? '(max-width: 1023px) 100vw, 32vw'
+                        : '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw'
+                    }
+                    width={service.width}
+                    height={service.height}
+                    loading="lazy"
+                    decoding="async"
                     alt={service.alt}
                     fallbackTitle={service.name}
                     containerClassName={

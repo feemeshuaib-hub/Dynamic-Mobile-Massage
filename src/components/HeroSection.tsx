@@ -71,8 +71,14 @@ export function HeroSection({ onBookClick }: HeroSectionProps) {
               <div className="border border-[#EFE6D2] overflow-hidden bg-[#FCF9F0]">
                 <ResilientImage
                   src={BUSINESS_CONFIG.heroImage}
+                  srcSet={BUSINESS_CONFIG.heroImageSrcSet}
+                  sizes={BUSINESS_CONFIG.heroImageSizes}
+                  width={BUSINESS_CONFIG.heroImageWidth}
+                  height={BUSINESS_CONFIG.heroImageHeight}
                   alt={BUSINESS_CONFIG.heroImageAlt}
                   loading="eager"
+                  decoding="sync"
+                  fetchPriority="high"
                   className="w-full h-auto block object-contain"
                   containerClassName="w-full aspect-[3/2] bg-[#FCF9F0]"
                   fallbackTitle={BUSINESS_CONFIG.name}
