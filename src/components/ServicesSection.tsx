@@ -113,9 +113,16 @@ export function ServicesSection({ onBookService }: ServicesSectionProps) {
                   }`}
                 >
                   <div>
-                    <p className="text-[0.76rem] font-semibold uppercase tracking-[0.14em] text-[#876419] mb-3">
-                      {service.category}
-                    </p>
+                    <div className="flex items-center justify-between gap-3 mb-3">
+                      <p className="text-[0.76rem] font-semibold uppercase tracking-[0.14em] text-[#876419]">
+                        {service.category}
+                      </p>
+                      {service.defaultDuration ? (
+                        <p className="text-[0.78rem] font-medium text-[#6E6555] tabular-nums whitespace-nowrap">
+                          {service.defaultDuration}
+                        </p>
+                      ) : null}
+                    </div>
 
                     <h3
                       className={`font-display font-semibold text-[#1A1712] leading-[1.18] ${

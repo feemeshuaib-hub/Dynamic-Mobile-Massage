@@ -11,8 +11,16 @@ export interface ServiceItem {
   width: number;
   height: number;
   alt: string;
+  defaultDuration?: string;
   objectPosition?: string;
   featured?: boolean;
+}
+
+export interface BookingTreatmentOption {
+  id: string;
+  name: string;
+  category: Exclude<ServiceCategory, 'All'>;
+  defaultDuration?: string;
 }
 
 export interface GalleryItem {
@@ -106,7 +114,8 @@ export const SERVICES: ServiceItem[] = [
     category: 'Massage',
     shortDescription:
       'Professional massage sessions that help you relax, unwind, and feel refreshed in the privacy of your own space.',
-    detailNote: 'Home and hotel sessions tailored to your comfort.',
+    detailNote:
+      'Includes Hot Stone Massage (60 Minutes), Couples Massage (60 Minutes), and Special Massage (60 Minutes).',
     image: '/assets/optimized/service-massage-736.webp',
     srcSet:
       '/assets/optimized/service-massage-480.webp 480w, /assets/optimized/service-massage-736.webp 736w',
@@ -122,6 +131,7 @@ export const SERVICES: ServiceItem[] = [
     shortDescription:
       'Thoughtful foot care that leaves your feet feeling clean, refreshed, and well cared for.',
     detailNote: 'Warm soak, careful grooming, and soothing care.',
+    defaultDuration: '45 Minutes',
     image: '/assets/optimized/service-pedicure-736.webp',
     srcSet:
       '/assets/optimized/service-pedicure-480.webp 480w, /assets/optimized/service-pedicure-736.webp 736w',
@@ -137,6 +147,7 @@ export const SERVICES: ServiceItem[] = [
     shortDescription:
       'Professional hand and nail care for a neat, polished finish without leaving your home or hotel.',
     detailNote: 'Careful shaping, cuticle care, and a nourished finish.',
+    defaultDuration: '45 Minutes',
     image: '/assets/optimized/service-manicure-800.webp',
     srcSet:
       '/assets/optimized/service-manicure-480.webp 480w, /assets/optimized/service-manicure-800.webp 800w',
@@ -151,6 +162,7 @@ export const SERVICES: ServiceItem[] = [
     shortDescription:
       'Gentle facial treatments that refresh and care for your skin using clean, hygienic methods.',
     detailNote: 'Gentle skincare suited to your natural glow.',
+    defaultDuration: '60 Minutes',
     image: '/assets/optimized/service-facials-736.webp',
     srcSet:
       '/assets/optimized/service-facials-480.webp 480w, /assets/optimized/service-facials-736.webp 736w',
@@ -166,6 +178,7 @@ export const SERVICES: ServiceItem[] = [
     shortDescription:
       'Discreet personal grooming and waxing prepared cleanly for your comfort and smooth results.',
     detailNote: 'Clean, disposable applicators and gentle preparation.',
+    defaultDuration: '60 Minutes',
     image: '/assets/optimized/service-waxing-736.webp',
     srcSet:
       '/assets/optimized/service-waxing-480.webp 480w, /assets/optimized/service-waxing-736.webp 736w',
@@ -181,6 +194,7 @@ export const SERVICES: ServiceItem[] = [
     shortDescription:
       'Body exfoliation treatments that gently lift away dead skin cells and leave your skin feeling smoother.',
     detailNote: 'Natural sugar exfoliation with a warm towel finish.',
+    defaultDuration: '60 Minutes',
     image: '/assets/optimized/service-body-scrub-736.webp',
     srcSet:
       '/assets/optimized/service-body-scrub-480.webp 480w, /assets/optimized/service-body-scrub-736.webp 736w',
@@ -196,6 +210,7 @@ export const SERVICES: ServiceItem[] = [
     shortDescription:
       'A gentle body care treatment that leaves your skin feeling refreshed, silky, and smooth.',
     detailNote: 'A soft finishing treatment for smooth, healthy looking skin.',
+    defaultDuration: '60 Minutes',
     image: '/assets/optimized/service-body-polish-800.webp',
     srcSet:
       '/assets/optimized/service-body-polish-480.webp 480w, /assets/optimized/service-body-polish-800.webp 800w',
@@ -219,6 +234,37 @@ export const SERVICES: ServiceItem[] = [
     objectPosition: 'object-top',
   },
 ];
+
+export const BOOKING_TREATMENTS: BookingTreatmentOption[] = [
+  ...SERVICES.map((service) => ({
+    id: service.id,
+    name: service.name,
+    category: service.category,
+    defaultDuration: service.defaultDuration,
+  })),
+  {
+    id: 'hot-stone-massage',
+    name: 'Hot Stone Massage',
+    category: 'Massage',
+    defaultDuration: '60 Minutes',
+  },
+  {
+    id: 'couples-massage',
+    name: 'Couples Massage',
+    category: 'Massage',
+    defaultDuration: '60 Minutes',
+  },
+  {
+    id: 'special-massage',
+    name: 'Special Massage',
+    category: 'Massage',
+    defaultDuration: '60 Minutes',
+  },
+];
+
+export function getDefaultDurationForTreatment(treatmentName: string): string | undefined {
+  return BOOKING_TREATMENTS.find((item) => item.name === treatmentName)?.defaultDuration;
+}
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {

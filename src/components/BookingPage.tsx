@@ -12,11 +12,12 @@ import {
 } from 'lucide-react';
 import {
   BOOKING_CONFIG,
+  BOOKING_TREATMENTS,
   BUSINESS_CONFIG,
-  SERVICES,
   TIME_SLOTS,
   buildWhatsAppUrl,
   formatNaira,
+  getDefaultDurationForTreatment,
   isLateNightTime,
 } from '../config/business';
 
@@ -79,9 +80,11 @@ export function BookingPage({
 }: BookingPageProps) {
   const todayStr = new Date().toISOString().split('T')[0];
 
-  const [treatment, setTreatment] = useState<string>(SERVICES[0].name);
+  const [treatment, setTreatment] = useState<string>(BOOKING_TREATMENTS[0].name);
   const [additionalTreatments, setAdditionalTreatments] = useState<string[]>([]);
-  const [duration, setDuration] = useState<string>(BOOKING_CONFIG.durations[0]);
+  const [duration, setDuration] = useState<string>(
+    BOOKING_TREATMENTS[0].defaultDuration ?? '60 Minutes'
+  );
   const [city, setCity] = useState<string>(BUSINESS_CONFIG.serviceLocations[0].name);
   const [appointmentType, setAppointmentType] = useState<'Home' | 'Hotel'>('Home');
   const [date, setDate] = useState<string>(todayStr);
@@ -110,6 +113,10 @@ export function BookingPage({
   useEffect(() => {
     if (preselectedService) {
       setTreatment(preselectedService);
+      const defaultDur = getDefaultDurationForTreatment(preselectedService);
+      if (defaultDur) {
+        setDuration(defaultDur);
+      }
       setAdditionalTreatments((prev) => prev.filter((item) => item !== preselectedService));
       setSubmitted(null);
     }
@@ -258,7 +265,8 @@ export function BookingPage({
     });
   };
 
-  const addOnOptions = SERVICES.filter((service) => service.name !== treatment);
+  const addOnOptions = BOOKING_TREATMENTS.filter((service) => service.name !== treatment);
+  const selectedStandardDuration = getDefaultDurationForTreatment(treatment);
 
   return (
     <div className="min-h-[80vh] bg-gradient-to-b from-[#FCF9F0] via-white to-[#FAF7F0] pb-20 lg:pb-28">
@@ -521,18 +529,33 @@ export function BookingPage({
                       onChange={(e) => {
                         const next = e.target.value;
                         setTreatment(next);
+                        const defaultDur = getDefaultDurationForTreatment(next);
+                        if (defaultDur) {
+                          setDuration(defaultDur);
+                        }
                         setAdditionalTreatments((prev) => prev.filter((item) => item !== next));
-                        setErrors((prev) => ({ ...prev, treatment: undefined }));
+                        setErrors((prev) => ({
+                          ...prev,
+                          treatment: undefined,
+                          duration: defaultDur ? undefined : prev.duration,
+                        }));
                       }}
                       data-error={errors.treatment ? 'true' : undefined}
                       className="w-full min-h-[50px] rounded-sm border border-[#DFCBA0] bg-[#FCFBF8] px-4 py-3 text-[1rem] text-[#1A1712] focus:border-[#A67F24] focus:bg-white transition-colors"
                     >
-                      {SERVICES.map((service) => (
+                      {BOOKING_TREATMENTS.map((service) => (
                         <option key={service.id} value={service.name}>
-                          {service.name}
+                          {service.defaultDuration
+                            ? `${service.name} (${service.defaultDuration})`
+                            : service.name}
                         </option>
                       ))}
                     </select>
+                    {selectedStandardDuration && (
+                      <p className="mt-1.5 text-[0.78rem] text-[#6E6555]">
+                        Standard treatment duration: {selectedStandardDuration}.
+                      </p>
+                    )}
                     {errors.treatment && (
                       <p className="mt-1.5 text-[0.82rem] text-[#874319]">{errors.treatment}</p>
                     )}
@@ -567,7 +590,11 @@ export function BookingPage({
                                 onChange={() => toggleAdditional(service.name)}
                                 className="h-4 w-4 accent-[#9B741E] shrink-0"
                               />
-                              <span>{service.name}</span>
+                              <span>
+                                {service.defaultDuration
+                                  ? `${service.name} (${service.defaultDuration})`
+                                  : service.name}
+                              </span>
                             </label>
                           );
                         })}
