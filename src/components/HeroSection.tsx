@@ -52,10 +52,12 @@ export function HeroSection({ onBookClick }: HeroSectionProps) {
             <div className="mt-9 pt-6 border-t border-[#EFE6D2] space-y-2 text-[0.875rem] text-[#6E6555]">
               <p className="font-medium text-[#1A1712]">
                 <span className="text-[#876419]">Service Areas:</span>{' '}
-                Lagos State <span aria-hidden="true" className="text-[#B88E2F] mx-1.5">·</span>{' '}
+                Lagos <span aria-hidden="true" className="text-[#B88E2F] mx-1.5">·</span>{' '}
                 Abuja <span aria-hidden="true" className="text-[#B88E2F] mx-1.5">·</span>{' '}
-                Ogun State <span aria-hidden="true" className="text-[#B88E2F] mx-1.5">·</span>{' '}
-                Ibadan
+                Port Harcourt <span aria-hidden="true" className="text-[#B88E2F] mx-1.5">·</span>{' '}
+                Warri <span aria-hidden="true" className="text-[#B88E2F] mx-1.5">·</span>{' '}
+                Ibadan <span aria-hidden="true" className="text-[#B88E2F] mx-1.5">·</span>{' '}
+                Asaba
               </p>
               <p className="font-semibold text-[#1A1712]">
                 <span className="text-[#876419]">Availability:</span>{' '}

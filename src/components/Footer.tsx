@@ -4,20 +4,21 @@ import { ResilientImage } from './ResilientImage';
 interface FooterProps {
   onSelectService: (serviceName: string) => void;
   onSelectLocation: (locationName: string) => void;
+  onNavigateSection: (sectionId?: string) => void;
 }
 
 const QUICK_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'About Us', href: '#about' },
-  { label: 'Our Services', href: '#services' },
-  { label: 'Service Locations', href: '#locations' },
-  { label: 'Gallery', href: '#gallery' },
-  { label: 'Customer Reviews', href: '#reviews' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', sectionId: 'home' },
+  { label: 'About Us', sectionId: 'about' },
+  { label: 'Our Services', sectionId: 'services' },
+  { label: 'Service Locations', sectionId: 'locations' },
+  { label: 'Gallery', sectionId: 'gallery' },
+  { label: 'Customer Reviews', sectionId: 'reviews' },
+  { label: 'FAQ', sectionId: 'faq' },
+  { label: 'Contact', sectionId: 'contact' },
 ];
 
-export function Footer({ onSelectService, onSelectLocation }: FooterProps) {
+export function Footer({ onSelectService, onSelectLocation, onNavigateSection }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
@@ -52,8 +53,8 @@ export function Footer({ onSelectService, onSelectLocation }: FooterProps) {
 
             <p className="max-w-sm text-[0.9rem] leading-relaxed text-[#C9C0B0]">
               Professional mobile massage and personal care services delivered directly to your
-              home or hotel. Appointment-based visits across Lagos State, Abuja, Ogun State,
-              and Ibadan.
+              home or hotel. Available for bookings in Lagos, Abuja, Port Harcourt, Warri, Ibadan,
+              and Asaba.
             </p>
 
             <div className="pt-1 text-[0.85rem] text-[#C9C0B0]">
@@ -69,9 +70,13 @@ export function Footer({ onSelectService, onSelectLocation }: FooterProps) {
             <h3 className="font-display text-xl font-semibold text-white mb-4">Navigation</h3>
             <ul className="space-y-2.5 text-[0.875rem] text-[#C9C0B0]">
               {QUICK_LINKS.map((item) => (
-                <li key={item.href}>
+                <li key={item.sectionId}>
                   <a
-                    href={item.href}
+                    href={`#${item.sectionId}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateSection(item.sectionId);
+                    }}
                     className="hover:text-[#D9B96A] transition-colors"
                   >
                     {item.label}
@@ -149,7 +154,7 @@ export function Footer({ onSelectService, onSelectLocation }: FooterProps) {
           <p>
             &copy; {year} {BUSINESS_CONFIG.name}. All rights reserved.
           </p>
-          <p>Mobile &amp; Appointment-Based Service · Home &amp; Hotel Visits Only</p>
+          <p>Mobile Appointment Service · Home &amp; Hotel Visits Only</p>
         </div>
       </div>
     </footer>

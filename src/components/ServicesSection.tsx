@@ -113,10 +113,9 @@ export function ServicesSection({ onBookService }: ServicesSectionProps) {
                   }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-3 text-[0.78rem] text-[#876419] font-medium mb-3">
-                      <span className="tabular-nums">{service.index}.</span>
-                      <span className="text-[#6E6555]">{service.category}</span>
-                    </div>
+                    <p className="text-[0.76rem] font-semibold uppercase tracking-[0.14em] text-[#876419] mb-3">
+                      {service.category}
+                    </p>
 
                     <h3
                       className={`font-display font-semibold text-[#1A1712] leading-[1.18] ${

@@ -37,7 +37,7 @@ export function AboutSection() {
           <div className="lg:col-span-7 space-y-5 text-[1rem] leading-[1.78] text-[#4D463A]">
             <p>
               Dynamic Mobile Massage brings professional massage and personal care services
-              directly to you—whether you are unwinding at home or resting in a hotel suite. Every
+              directly to you, whether you are unwinding at home or resting in a hotel room. Every
               appointment is arranged around your schedule so you can enjoy calm, unhurried care
               without travelling through traffic or waiting in crowded rooms.
             </p>
@@ -70,7 +70,7 @@ export function AboutSection() {
                   Service Coverage
                 </p>
                 <p className="mt-1 text-[0.8125rem] leading-snug text-[#6E6555]">
-                  Lagos · Abuja · Ogun State · Ibadan
+                  Lagos · Abuja · Port Harcourt · Warri · Ibadan · Asaba
                 </p>
               </div>
               <div>
@@ -184,12 +184,13 @@ export function LocationsSection({ onSelectLocation }: LocationsSectionProps) {
               Our Service Locations
             </p>
             <h2 className="font-display text-[clamp(2.1rem,3.6vw,3.1rem)] font-semibold leading-[1.12] text-white [text-wrap:balance]">
-              We Bring Relaxation to Your Doorstep.
+              Mobile Massage Services Across Multiple Cities
             </h2>
             <p className="mt-4 text-[0.98rem] leading-[1.7] text-[#C9C0B0]">
-              Dynamic Mobile Massage operates strictly on a mobile, appointment-based basis—there
-              is no walk-in office. Request a home or hotel visit anywhere across these four
-              service regions.
+              We bring professional massage and personal care services directly to your home or
+              hotel. Available for bookings in Lagos, Abuja, Port Harcourt, Warri, Ibadan, and
+              Asaba. These are mobile service locations, not physical branches or offices for walk
+              in visits.
             </p>
           </div>
           <p className="text-[0.85rem] text-[#EBD8A5] shrink-0">
@@ -197,7 +198,7 @@ export function LocationsSection({ onSelectLocation }: LocationsSectionProps) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {BUSINESS_CONFIG.serviceLocations.map((location) => (
             <div
               key={location.name}

@@ -82,7 +82,7 @@ export function ReviewsSection() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {['Lagos State', 'Abuja', 'Ogun State & Ibadan'].map((area, index) => (
+            {['Lagos', 'Abuja', 'Port Harcourt, Warri, Ibadan & Asaba'].map((area, index) => (
               <div
                 key={area}
                 className="flex flex-col justify-between bg-white border border-dashed border-[#D8C496] rounded-sm p-7 min-h-[220px]"

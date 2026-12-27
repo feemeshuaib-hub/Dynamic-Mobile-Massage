@@ -2,7 +2,6 @@ export type ServiceCategory = 'All' | 'Massage' | 'Hands & Feet' | 'Skin & Body'
 
 export interface ServiceItem {
   id: string;
-  index: string;
   name: string;
   category: Exclude<ServiceCategory, 'All'>;
   shortDescription: string;
@@ -68,20 +67,28 @@ export const BUSINESS_CONFIG = {
   },
   serviceLocations: [
     {
-      name: 'Lagos State',
-      summary: 'Home and hotel appointments arranged across residential neighbourhoods and hospitality suites.',
+      name: 'Lagos',
+      summary: 'Home and hotel appointments arranged across residential neighbourhoods and hotels in Lagos.',
     },
     {
       name: 'Abuja',
-      summary: 'Mobile massage and personal care visits brought directly to private residences and hotel rooms.',
+      summary: 'Mobile massage and personal care visits brought directly to homes and hotels in Abuja.',
     },
     {
-      name: 'Ogun State',
-      summary: 'Convenient scheduled appointments delivered to clients at home or staying locally.',
+      name: 'Port Harcourt',
+      summary: 'Relaxing mobile sessions delivered discreetly to homes and hotels across Port Harcourt.',
+    },
+    {
+      name: 'Warri',
+      summary: 'Convenient appointments brought directly to clients at home or in hotels around Warri.',
     },
     {
       name: 'Ibadan',
-      summary: 'Relaxing mobile sessions tailored to your preferred home or hotel schedule in Ibadan.',
+      summary: 'Relaxing mobile sessions arranged around your home or hotel schedule in Ibadan.',
+    },
+    {
+      name: 'Asaba',
+      summary: 'Professional home and hotel massage and personal care visits across Asaba.',
     },
   ],
   contact: {
@@ -95,12 +102,11 @@ export const BUSINESS_CONFIG = {
 export const SERVICES: ServiceItem[] = [
   {
     id: 'all-kinds-of-massage',
-    index: '01',
     name: 'All Kinds of Massage',
     category: 'Massage',
     shortDescription:
-      'Professional massage experiences designed to help clients relax, unwind, and feel refreshed in the privacy of their own space.',
-    detailNote: 'Home & hotel sessions tailored to your comfort.',
+      'Professional massage sessions that help you relax, unwind, and feel refreshed in the privacy of your own space.',
+    detailNote: 'Home and hotel sessions tailored to your comfort.',
     image: '/assets/optimized/service-massage-736.webp',
     srcSet:
       '/assets/optimized/service-massage-480.webp 480w, /assets/optimized/service-massage-736.webp 736w',
@@ -111,11 +117,10 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'pedicure',
-    index: '02',
     name: 'Pedicure',
     category: 'Hands & Feet',
     shortDescription:
-      'Foot care treatments designed to leave feet feeling clean, refreshed, and well cared for.',
+      'Thoughtful foot care that leaves your feet feeling clean, refreshed, and well cared for.',
     detailNote: 'Warm soak, careful grooming, and soothing care.',
     image: '/assets/optimized/service-pedicure-736.webp',
     srcSet:
@@ -127,12 +132,11 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'manicure',
-    index: '03',
     name: 'Manicure',
     category: 'Hands & Feet',
     shortDescription:
-      'Professional hand and nail care for a neat, polished appearance without leaving your residence or hotel.',
-    detailNote: 'Precision shaping, cuticle care, and nourished finish.',
+      'Professional hand and nail care for a neat, polished finish without leaving your home or hotel.',
+    detailNote: 'Careful shaping, cuticle care, and a nourished finish.',
     image: '/assets/optimized/service-manicure-800.webp',
     srcSet:
       '/assets/optimized/service-manicure-480.webp 480w, /assets/optimized/service-manicure-800.webp 800w',
@@ -142,12 +146,11 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'facials',
-    index: '04',
     name: 'Facials',
     category: 'Skin & Body',
     shortDescription:
-      'Facial care treatments designed to refresh and care for the skin using gentle, hygienic techniques.',
-    detailNote: 'Calm skincare care suited for your natural glow.',
+      'Gentle facial treatments that refresh and care for your skin using clean, hygienic methods.',
+    detailNote: 'Gentle skincare suited to your natural glow.',
     image: '/assets/optimized/service-facials-736.webp',
     srcSet:
       '/assets/optimized/service-facials-480.webp 480w, /assets/optimized/service-facials-736.webp 736w',
@@ -158,12 +161,11 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'waxing',
-    index: '05',
     name: 'Waxing',
     category: 'Skin & Body',
     shortDescription:
-      'Discreet personal grooming and waxing services prepared cleanly for comfort and smoothness.',
-    detailNote: 'Hygienic single-use applicators and gentle preparation.',
+      'Discreet personal grooming and waxing prepared cleanly for your comfort and smooth results.',
+    detailNote: 'Clean, disposable applicators and gentle preparation.',
     image: '/assets/optimized/service-waxing-736.webp',
     srcSet:
       '/assets/optimized/service-waxing-480.webp 480w, /assets/optimized/service-waxing-736.webp 736w',
@@ -174,12 +176,11 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'body-scrub',
-    index: '06',
     name: 'Body Scrub',
     category: 'Skin & Body',
     shortDescription:
-      'Body exfoliation treatments designed to help remove dead skin cells and leave skin feeling smoother.',
-    detailNote: 'Botanical sugar exfoliation and warm towel finish.',
+      'Body exfoliation treatments that gently lift away dead skin cells and leave your skin feeling smoother.',
+    detailNote: 'Natural sugar exfoliation with a warm towel finish.',
     image: '/assets/optimized/service-body-scrub-736.webp',
     srcSet:
       '/assets/optimized/service-body-scrub-480.webp 480w, /assets/optimized/service-body-scrub-736.webp 736w',
@@ -190,18 +191,32 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'body-polish',
-    index: '07',
     name: 'Body Polish',
     category: 'Skin & Body',
     shortDescription:
-      'A body care treatment designed to leave skin feeling refreshed, silky, and smooth.',
-    detailNote: 'Refined finishing care for radiant, soft skin.',
+      'A gentle body care treatment that leaves your skin feeling refreshed, silky, and smooth.',
+    detailNote: 'A soft finishing treatment for smooth, healthy looking skin.',
     image: '/assets/optimized/service-body-polish-800.webp',
     srcSet:
       '/assets/optimized/service-body-polish-480.webp 480w, /assets/optimized/service-body-polish-800.webp 800w',
     width: 800,
     height: 597,
     alt: 'Radiant smooth skin illuminated in warm sunlight after a nourishing golden body polish session',
+  },
+  {
+    id: 'body-massage',
+    name: 'Body Massage',
+    category: 'Massage',
+    shortDescription:
+      'Professional full body massage designed to ease tension, relax tired muscles and provide a refreshing experience in the comfort of your home or hotel.',
+    detailNote: 'Relaxing treatments tailored to your comfort and preferences.',
+    image: '/assets/optimized/service-body-massage-736.webp',
+    srcSet:
+      '/assets/optimized/service-body-massage-480.webp 480w, /assets/optimized/service-body-massage-736.webp 736w',
+    width: 736,
+    height: 1104,
+    alt: 'Relaxing full body massage, warm oil, cupping, and hand and foot care session',
+    objectPosition: 'object-top',
   },
 ];
 
@@ -246,7 +261,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'gallery-facials',
     title: 'Refreshing Facial Care',
     category: 'Skin & Body',
-    caption: 'Gentle skin-focused facial sessions designed around comfort and calm.',
+    caption: 'Gentle facial sessions focused on comfort and calm.',
     image: '/assets/optimized/service-facials-736.webp',
     srcSet:
       '/assets/optimized/service-facials-480.webp 480w, /assets/optimized/service-facials-736.webp 736w',
@@ -298,7 +313,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Luxury Hand Care Treatment',
     category: 'Hands & Feet',
     caption:
-      'A gentle, refreshing hand-care experience designed to leave your hands feeling soft, smooth and cared for.',
+      'A gentle, refreshing hand care experience designed to leave your hands feeling soft, smooth, and cared for.',
     image: '/assets/optimized/gallery-hand-care-736.webp',
     srcSet:
       '/assets/optimized/gallery-hand-care-480.webp 480w, /assets/optimized/gallery-hand-care-736.webp 736w',
@@ -418,13 +433,13 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-locations',
     question: 'Which locations do you cover?',
     answer:
-      'We currently provide mobile appointments across Lagos State, Abuja, Ogun State, and Ibadan. If you are nearby, please message us to confirm availability.',
+      'We bring professional mobile massage and personal care services directly to your home or hotel in Lagos, Abuja, Port Harcourt, Warri, Ibadan, and Asaba. These are mobile service locations, not physical branches or places for walk in visits. Bookings are subject to confirmation of therapist availability in your selected city.',
   },
   {
     id: 'faq-booking',
     question: 'How can I book an appointment?',
     answer:
-      'Fill in the appointment request form on this website with your preferred service, location, date, and time. Submitting creates a clear WhatsApp booking message ready to send directly to us.',
+      'Open our booking page, choose your treatment, duration, city, date, and time, fill in your contact details, and submit your request. A ₦15,000 deposit is required before a therapist is dispatched, and your booking remains pending until payment is confirmed on WhatsApp.',
   },
   {
     id: 'faq-services',
@@ -442,7 +457,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-multiple',
     question: 'Can I book more than one service?',
     answer:
-      'Yes. You can combine multiple services in one appointment—for example, a massage paired with a pedicure, facial, or body scrub. Select all desired services in our booking form.',
+      'Yes. You can combine multiple services in one appointment, for example a massage paired with a pedicure, facial, or body scrub. Select all desired services in our booking form.',
   },
 ];
 
@@ -472,6 +487,53 @@ export const TIME_SLOTS = [
   '10:00 PM',
   '11:00 PM',
 ];
+
+export const BOOKING_CONFIG = {
+  durations: ['45 Minutes', '60 Minutes', '90 Minutes', '120 Minutes', 'Custom Duration (2+ Hours)'],
+  deposit: {
+    amountNaira: 15000,
+    formatted: '₦15,000',
+    accountName: 'Odey Grace Favour',
+    bank: 'PalmPay',
+    accountNumber: '8128585952',
+  },
+  lateNightFee: {
+    amountNaira: 10000,
+    formatted: '₦10,000',
+    /**
+     * Configure applicable late-night 24-hour window once finalized by the business
+     * (e.g. { startHour: 22, endHour: 5 }). Keep null until specific hours are defined.
+     */
+    hoursWindow: null as { startHour: number; endHour: number } | null,
+  },
+} as const;
+
+export function parseHourFromTimeSlot(timeSlot: string): number {
+  const match = timeSlot.match(/^(\d{1,2}):\d{2}\s*(AM|PM)$/i);
+  if (!match) return 12;
+  let hour = Number(match[1]) % 12;
+  if (match[2].toUpperCase() === 'PM') hour += 12;
+  return hour;
+}
+
+/**
+ * Returns true/false when BOOKING_CONFIG.lateNightFee.hoursWindow is configured,
+ * or null when specific late-night hours have not yet been defined by the business.
+ */
+export function isLateNightTime(timeSlot: string): boolean | null {
+  const windowCfg = BOOKING_CONFIG.lateNightFee.hoursWindow;
+  if (!windowCfg) return null;
+  const hour = parseHourFromTimeSlot(timeSlot);
+  const { startHour, endHour } = windowCfg;
+  if (startHour > endHour) {
+    return hour >= startHour || hour < endHour;
+  }
+  return hour >= startHour && hour < endHour;
+}
+
+export function formatNaira(amount: number): string {
+  return `₦${amount.toLocaleString('en-NG')}`;
+}
 
 export function buildWhatsAppUrl(message: string): string {
   const digits = BUSINESS_CONFIG.contact.whatsappNumber.replace(/\D/g, '');

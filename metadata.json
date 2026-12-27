@@ -1,6 +1,6 @@
 {
   "name": "Dynamic Mobile Massage",
-  "description": "Professional mobile massage and personal care services delivered to homes and hotels across Lagos State, Abuja, Ogun State, and Ibadan.",
+  "description": "Professional mobile massage and personal care services delivered to homes and hotels across Lagos, Abuja, Port Harcourt, Warri, Ibadan, and Asaba.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -3,19 +3,21 @@ import { Menu, X } from 'lucide-react';
 import { BUSINESS_CONFIG } from '../config/business';
 
 interface HeaderProps {
+  activeRoute: 'home' | 'booking';
   onBookClick: () => void;
+  onNavigateSection: (sectionId?: string) => void;
 }
 
 const NAV_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Locations', href: '#locations' },
-  { label: 'Reviews', href: '#reviews' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', sectionId: 'home' },
+  { label: 'About', sectionId: 'about' },
+  { label: 'Services', sectionId: 'services' },
+  { label: 'Locations', sectionId: 'locations' },
+  { label: 'Reviews', sectionId: 'reviews' },
+  { label: 'Contact', sectionId: 'contact' },
 ];
 
-export function Header({ onBookClick }: HeaderProps) {
+export function Header({ activeRoute, onBookClick, onNavigateSection }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -25,7 +27,10 @@ export function Header({ onBookClick }: HeaderProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleMobileNavClick = () => setMobileOpen(false);
+  const handleNavLink = (sectionId?: string) => {
+    setMobileOpen(false);
+    onNavigateSection(sectionId);
+  };
 
   return (
     <header
@@ -39,6 +44,10 @@ export function Header({ onBookClick }: HeaderProps) {
         {/* Zone 1: Single-line brand mark */}
         <a
           href="#home"
+          onClick={(e) => {
+            e.preventDefault();
+            handleNavLink();
+          }}
           className="font-display text-[1.35rem] sm:text-[1.5rem] font-semibold tracking-tight text-[#1A1712] whitespace-nowrap shrink-0 flex items-center gap-2.5 hover:text-[#876419] transition-colors"
         >
           <svg
@@ -61,8 +70,12 @@ export function Header({ onBookClick }: HeaderProps) {
         >
           {NAV_LINKS.map((link) => (
             <a
-              key={link.href}
-              href={link.href}
+              key={link.sectionId}
+              href={`#${link.sectionId}`}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavLink(link.sectionId);
+              }}
               className="relative py-1 whitespace-nowrap shrink-0 hover:text-[#1A1712] transition-colors after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-[#B88E2F] after:transition-all after:duration-200 hover:after:w-full"
             >
               {link.label}
@@ -100,10 +113,13 @@ export function Header({ onBookClick }: HeaderProps) {
         >
           <ul className="flex flex-col divide-y divide-[#F3EEE2]">
             {NAV_LINKS.map((link) => (
-              <li key={link.href}>
+              <li key={link.sectionId}>
                 <a
-                  href={link.href}
-                  onClick={handleMobileNavClick}
+                  href={`#${link.sectionId}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavLink(link.sectionId);
+                  }}
                   className="block py-3.5 text-[0.95rem] font-medium text-[#1A1712] hover:text-[#876419] transition-colors"
                 >
                   {link.label}
@@ -111,16 +127,18 @@ export function Header({ onBookClick }: HeaderProps) {
               </li>
             ))}
           </ul>
-          <button
-            type="button"
-            onClick={() => {
-              setMobileOpen(false);
-              onBookClick();
-            }}
-            className="mt-4 w-full rounded-sm px-5 py-3.5 text-[0.8125rem] font-semibold tracking-[0.08em] uppercase gold-cta cursor-pointer"
-          >
-            Book an Appointment
-          </button>
+          {activeRoute !== 'booking' ? (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onBookClick();
+              }}
+              className="mt-4 w-full rounded-sm px-5 py-3.5 text-[0.8125rem] font-semibold tracking-[0.08em] uppercase gold-cta cursor-pointer"
+            >
+              Book an Appointment
+            </button>
+          ) : null}
         </nav>
       )}
     </header>

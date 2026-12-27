@@ -50,8 +50,9 @@ export function ContactSection() {
                 Arrange Your Visit Directly
               </h2>
               <p className="mt-4 text-[0.98rem] leading-[1.7] text-[#4D463A]">
-                We are a mobile, appointment-based business visiting clients in their homes and
-                hotels. Reach out to discuss availability or multi-service requests.
+                We are a mobile business operating strictly by appointment, visiting clients in
+                their homes and hotels. Reach out to check availability or arrange more than one
+                service.
               </p>
             </div>
 
@@ -93,7 +94,7 @@ export function ContactSection() {
                 <div>
                   <dt className="text-[0.82rem] font-semibold text-[#1A1712]">Service Locations</dt>
                   <dd className="mt-0.5 text-[0.92rem] text-[#4D463A]">
-                    Lagos State · Abuja · Ogun State · Ibadan (Home &amp; Hotel Appointments)
+                    Lagos · Abuja · Port Harcourt · Warri · Ibadan · Asaba (Home &amp; Hotel Appointments)
                   </dd>
                 </div>
               </div>
