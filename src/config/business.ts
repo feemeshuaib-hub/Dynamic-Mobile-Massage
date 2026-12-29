@@ -104,6 +104,8 @@ export const BUSINESS_CONFIG = {
     whatsappDisplay: '+234 707 895 8863',
     phoneDisplay: '+234 707 895 8863',
     phoneHref: 'tel:+2347078958863',
+    email: 'vvichelae@gmail.com',
+    emailHref: 'mailto:vvichelae@gmail.com',
   },
 } as const;
 

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Clock, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { BUSINESS_CONFIG, buildWhatsAppUrl } from '../config/business';
 
 export function ContactSection() {
@@ -84,6 +84,21 @@ export function ContactSection() {
                       className="underline underline-offset-4 decoration-[#C79E43] hover:text-[#876419] transition-colors tabular-nums"
                     >
                       {BUSINESS_CONFIG.contact.phoneDisplay}
+                    </a>
+                  </dd>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 py-4">
+                <Mail className="h-5 w-5 text-[#A67F24] mt-0.5 shrink-0" aria-hidden="true" />
+                <div>
+                  <dt className="text-[0.82rem] font-semibold text-[#1A1712]">Email</dt>
+                  <dd className="mt-0.5 text-[0.92rem] text-[#4D463A]">
+                    <a
+                      href={BUSINESS_CONFIG.contact.emailHref}
+                      className="underline underline-offset-4 decoration-[#C79E43] hover:text-[#876419] transition-colors break-all"
+                    >
+                      {BUSINESS_CONFIG.contact.email}
                     </a>
                   </dd>
                 </div>

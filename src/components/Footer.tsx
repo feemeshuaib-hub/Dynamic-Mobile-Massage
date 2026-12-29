@@ -146,6 +146,15 @@ export function Footer({ onSelectService, onSelectLocation, onNavigateSection }:
                   {BUSINESS_CONFIG.contact.phoneDisplay}
                 </a>
               </p>
+              <p>
+                <span className="text-[#EBD8A5]">Email:</span>{' '}
+                <a
+                  href={BUSINESS_CONFIG.contact.emailHref}
+                  className="hover:text-[#D9B96A] underline underline-offset-4 decoration-[#D9B96A]/40 transition-colors break-all"
+                >
+                  {BUSINESS_CONFIG.contact.email}
+                </a>
+              </p>
             </div>
           </div>
         </div>

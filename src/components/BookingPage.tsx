@@ -1066,6 +1066,16 @@ export function BookingPage({
                     <span>Call Us</span>
                   </a>
                 </div>
+
+                <p className="text-center text-[0.82rem] text-[#5A5246]">
+                  Or email{' '}
+                  <a
+                    href={BUSINESS_CONFIG.contact.emailHref}
+                    className="font-medium text-[#1A1712] underline underline-offset-4 decoration-[#C79E43] hover:text-[#876419] transition-colors break-all"
+                  >
+                    {BUSINESS_CONFIG.contact.email}
+                  </a>
+                </p>
               </div>
             </aside>
           </div>
